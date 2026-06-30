@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Clara &amp; Daniel: A Journey of Love</title>
+    <meta name="description" content="Join Clara and Daniel for their wedding. Explore their journey of love around the world and RSVP online.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Clara &amp; Daniel: You are invited">
+    <meta property="og:description" content="Where our journey begins.">
+    <meta property="og:image" content="images/thumbnail-poster.jpg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Inter:wght@300;400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+
+    <style>
+        html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle,#fff 0%,#f2f2f2 100%);font-family:Inter,system-ui,sans-serif;color:#222}
+        body.loading #intro-overlay,body.loading #persistent-header,body.loading #controls-container{opacity:0!important}
+    </style>
+
+    <link rel="stylesheet" href="css/main.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/build/three.module.js",
+            "three/addons/": "./vendor/three/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body class="intro-mode loading">
+
+    <!-- ============ PRELOADER ============ -->
+    <div id="interactive-preloader">
+        <div id="preloader-logo">
+            <svg class="pl-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="pl-ring-track" cx="60" cy="60" r="54"></circle>
+            </svg>
+            <div id="loading-ring">
+                <svg class="pl-ring" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="pl-ring-fill" cx="60" cy="60" r="54"></circle>
+                </svg>
+            </div>
+            <div class="pl-monogram">C<span>&amp;</span>D</div>
+        </div>
+        <div id="preloader-percentage">0%</div>
+        <button id="pl-skip-btn" type="button" data-t="preloaderSkip">Skip</button>
+    </div>
+
+    <audio id="bgm" loop preload="none">
+        <source src="audio/bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="custom-alert">
+        <div class="alert-box">
+            <div id="custom-alert-msg" class="alert-msg"></div>
+            <button class="alert-btn" onclick="document.getElementById('custom-alert').style.display='none'">OK</button>
+        </div>
+    </div>
+
+    <!-- ============ RSVP OVERLAY ============ -->
+    <div id="rsvp-overlay">
+        <div class="rsvp-card">
+            <button id="rsvp-close-btn" class="rsvp-close-btn" type="button" aria-label="Close RSVP form"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+            <div id="rsvp-form-section">
+                <div class="rsvp-title" data-t="rsvpTitle">RSVP</div>
+                <div class="rsvp-subtitle" data-t="rsvpSubtitle">We'd love to hear from you</div>
+                <form id="rsvp-form">
+                    <div class="rsvp-field">
+                        <label for="rsvp-name" data-t="rsvpName">Your Full Name</label>
+                        <input type="text" id="rsvp-name" required>
+                    </div>
+                    <div class="rsvp-field">
+                        <label for="rsvp-contact" data-t="rsvpContact">Email Address</label>
+                        <input type="email" id="rsvp-contact" required>
+                    </div>
+                    <div class="rsvp-field-label" data-t="rsvpAttending">Will you be attending?</div>
+                    <div class="rsvp-radio-group">
+                        <label class="rsvp-radio">
+                            <input type="radio" name="attending" value="yes" required>
+                            <span data-t="rsvpYes">Accept</span>
+                        </label>
+                        <label class="rsvp-radio">
+                            <input type="radio" name="attending" value="no">
+                            <span data-t="rsvpNo">Decline</span>
+                        </label>
+                    </div>
+                    <div id="rsvp-conditional" style="display:none;">
+                        <div class="rsvp-field">
+                            <label for="rsvp-guests" data-t="rsvpGuests">Plus One</label>
+                            <select id="rsvp-guests">
+                                <option value="none">None</option>
+                                <option value="+1">+1</option>
+                            </select>
+                        </div>
+                        <div id="rsvp-plus-one-field" class="rsvp-field" style="display:none;">
+                            <label for="rsvp-plus-name" data-t="rsvpPlusName">Guest's Full Name</label>
+                            <input type="text" id="rsvp-plus-name">
+                        </div>
+                        <div class="rsvp-field">
+                            <label for="rsvp-dietary" data-t="rsvpDietary">Dietary Restrictions</label>
+                            <input type="text" id="rsvp-dietary">
+                        </div>
+                    </div>
+                    <div class="rsvp-field">
+                        <label for="rsvp-message" data-t="rsvpMessage">Message (optional)</label>
+                        <textarea id="rsvp-message" rows="3"></textarea>
+                    </div>
+                    <button type="submit" id="rsvp-submit-btn" class="rsvp-submit-btn">
+                        <span class="btn-text" data-t="rsvpSubmit">Submit RSVP</span>
+                    </button>
+                    <p class="rsvp-privacy-notice" data-t="rsvpPrivacy">Your information will only be used for our wedding planning and will never be shared.</p>
+                </form>
+            </div>
+            <div id="rsvp-success" style="display:none;">
+                <div class="rsvp-success-icon"><span class="material-symbols-outlined">favorite</span></div>
+                <div class="rsvp-success-title" data-t="rsvpThankYou">Thank You!</div>
+                <div class="rsvp-success-msg" data-t="rsvpConfirm">Your response has been recorded.<br>We look forward to celebrating with you!</div>
+                <button id="rsvp-done-btn" class="rsvp-done-btn"><span data-t="rsvpDone">Done</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ BOTTOM CONTROLS ============ -->
+    <div id="controls-container">
+        <button id="mute-btn" class="control-btn" type="button" title="Toggle Sound" aria-label="Toggle background music"><span class="material-symbols-outlined" style="font-size:1.2rem" aria-hidden="true">volume_up</span></button>
+        <div class="control-separator"></div>
+        <button id="gallery-open-btn" class="control-btn" type="button" title="Gallery" aria-label="Open photo gallery"><span class="material-symbols-outlined" style="font-size:1.2rem" aria-hidden="true">photo_library</span></button>
+        <div class="control-separator"></div>
+        <button id="dark-mode-btn" class="control-btn" type="button" title="Toggle Dark Mode" aria-label="Toggle dark mode"><span class="material-symbols-outlined" style="font-size:1.2rem" aria-hidden="true">dark_mode</span></button>
+        <div class="control-separator"></div>
+        <button id="lang-btn" class="control-btn" title="Switch Language">ES</button>
+    </div>
+
+    <canvas id="star-canvas"></canvas>
+
+    <div id="persistent-header">
+        <div class="header-logo-container" onclick="document.getElementById('nav-intro').click();" style="cursor:pointer" title="Back to Intro">
+            <div class="hl-part hl-susie">Clara</div>
+            <div class="hl-part hl-and">&amp;</div>
+            <div class="hl-part hl-jay">Daniel</div>
+        </div>
+        <span class="header-sub" data-t="journeySub">A journey of love</span>
+    </div>
+
+    <!-- ============ INTRO ============ -->
+    <div id="intro-overlay">
+        <img id="intro-poster" src="images/thumbnail-poster.jpg" alt="" decoding="async">
+        <video id="intro-video-bg" muted playsinline preload="none" loop>
+            <source src="video/intro.mp4" type="video/mp4">
+        </video>
+        <div class="intro-subtitle-wrapper">
+            <div class="sub-line" data-t="introLine1">A journey of love,</div>
+            <div class="sub-line" data-t="introLine2">captured in every moment.</div>
+        </div>
+        <div class="title-layout">
+            <div class="title-part t-susie">Clara</div>
+            <div class="title-part t-and">&amp;</div>
+            <div class="title-part t-jay">Daniel</div>
+        </div>
+        <button id="next-btn" class="action-btn" data-t="explore">Explore</button>
+    </div>
+
+    <!-- ============ JOURNEY TRANSITION ============ -->
+    <div id="transition-screen">
+        <div class="trans-spin-demo" id="trans-spin-demo" aria-hidden="true">
+            <span class="material-symbols-outlined">360</span>
+        </div>
+        <div class="trans-select-cursor" id="trans-select-cursor" aria-hidden="true"><span class="material-symbols-outlined">near_me</span></div>
+        <div class="transition-text">
+            <div class="trans-line" data-phase="spin" data-t="spinLine1">Spin the globe to find our hidden moments.</div>
+            <div class="trans-line" data-phase="select" data-t="spinLine2">Select a city to start.</div>
+        </div>
+    </div>
+
+    <div id="final-transition-screen">
+        <div class="transition-text">
+            <div class="trans-line" data-t="adventureLine1">And now,</div>
+            <div class="trans-line trans-line-emphasis" data-t="adventureLine2">Our new adventure begins.</div>
+        </div>
+    </div>
+
+    <!-- ============ WEDDING / FINAL ============ -->
+    <div id="final-screen">
+        <div class="sticky-tab-container">
+            <div class="wedding-tabs">
+                <button class="wedding-tab active" data-target="tab-detail" data-t="tabDetail">DETAIL</button>
+                <button class="wedding-tab" data-target="tab-timeline" data-t="tabTimeline">TIMELINE</button>
+                <button class="wedding-tab" data-target="tab-faq" data-t="tabFaq">FAQ</button>
+            </div>
+        </div>
+        <div class="final-content-wrapper">
+            <div class="tab-content active" id="tab-detail">
+                <div id="wedding-date" data-t="weddingDate">OCTOBER 9TH 2027</div>
+                <div id="countdown-container">
+                    <div class="countdown-block"><span class="number" id="d-months">00</span><span class="label-text" data-t="months">Months</span></div><div class="separator">:</div>
+                    <div class="countdown-block"><span class="number" id="d-days">00</span><span class="label-text" data-t="days">Days</span></div><div class="separator">:</div>
+                    <div class="countdown-block"><span class="number" id="d-hours">00</span><span class="label-text" data-t="hours">Hours</span></div><div class="separator">:</div>
+                    <div class="countdown-block"><span class="number" id="d-mins">00</span><span class="label-text" data-t="mins">Mins</span></div><div class="separator">:</div>
+                    <div class="countdown-block"><span class="number" id="d-secs">00</span><span class="label-text" data-t="secs">Secs</span></div>
+                </div>
+                <div class="ceremony-text" data-t="ceremony">Our Wedding</div>
+                <div class="at-text" data-t="at">AT</div>
+                <div class="venue-container">
+                    <div class="venue-logo-link">
+                        <svg class="venue-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet">
+                            <path d="M60 6 L102 60 L60 114 L18 60 Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+                            <path d="M60 22 L88 60 L60 98 L32 60 Z" fill="none" stroke="currentColor" stroke-width="1"></path>
+                            <text x="60" y="70" text-anchor="middle" font-family="Oranienbaum, serif" font-size="34" fill="currentColor">A</text>
+                        </svg>
+                    </div>
+                    <div class="venue-details" data-t="address">THE AURORA PAVILION<br>1 HARBOR VIEW, BROOKLYN, NY</div>
+                </div>
+                <div class="btn-row">
+                    <button id="gallery-detail-btn" type="button" title="Gallery"><span class="btn-text" data-t="galleryShareBtn">Share Photos</span></button>
+                    <button id="rsvp-btn" type="button" title="RSVP"><span class="btn-text" data-t="rsvpBtn">RSVP</span></button>
+                </div>
+                <div class="schedule-text" data-t="weddingSchedule">
+                    Doors open at 5:00 PM. Please arrive by 5:30 PM. Ceremony begins at 6:00 PM sharp.<br><br>Reception to follow.
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-timeline">
+                <div class="timeline-container">
+                    <div class="timeline-item"><div class="timeline-icon"><span class="material-symbols-outlined">meeting_room</span></div><div class="timeline-node"><div class="timeline-dot"></div><div class="timeline-line"></div></div><div class="timeline-content"><div class="timeline-time">5:00 PM</div><div class="timeline-desc" data-t="tlDoors">Doors Open</div></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><span class="material-symbols-outlined">favorite</span></div><div class="timeline-node"><div class="timeline-dot"></div><div class="timeline-line"></div></div><div class="timeline-content"><div class="timeline-time">6:00 PM</div><div class="timeline-desc" data-t="tlCeremony">Ceremony</div></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><span class="material-symbols-outlined">wine_bar</span></div><div class="timeline-node"><div class="timeline-dot"></div><div class="timeline-line"></div></div><div class="timeline-content"><div class="timeline-time">6:30 PM</div><div class="timeline-desc" data-t="tlCocktail">Cocktail Hour</div></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><span class="material-symbols-outlined">restaurant</span></div><div class="timeline-node"><div class="timeline-dot"></div><div class="timeline-line"></div></div><div class="timeline-content"><div class="timeline-time">7:30 PM</div><div class="timeline-desc" data-t="tlReception">Reception Dinner</div></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><span class="material-symbols-outlined">auto_awesome</span></div><div class="timeline-node"><div class="timeline-dot"></div><div class="timeline-line"></div></div><div class="timeline-content"><div class="timeline-time">10:00 PM</div><div class="timeline-desc" data-t="tlSendOff">Send Off</div></div></div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-faq">
+                <div id="faq-section">
+                    <div class="faq-list">
+                        <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false"><span data-t="faqQ1">1. Where are the ceremony and reception?</span> <span class="material-symbols-outlined faq-icon">expand_more</span></button><div class="faq-answer" data-t="faqA1">Both the ceremony and reception will be held at <em>The Aurora Pavilion</em>. The ceremony begins promptly at 6:00 PM. A cocktail hour will follow, and then we will gather for a family-style dinner. The evening is expected to conclude around 10:00 PM.</div></div>
+                        <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false"><span data-t="faqQ2">2. Is there parking available?</span> <span class="material-symbols-outlined faq-icon">expand_more</span></button><div class="faq-answer" data-t="faqA2">There are several paid parking garages near the venue, and some limited street parking. If you are taking public transit, the nearest subway station is a short five-minute walk away. We highly recommend carpooling with family or friends!</div></div>
+                        <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false"><span data-t="faqQ3">3. How early should I arrive?</span> <span class="material-symbols-outlined faq-icon">expand_more</span></button><div class="faq-answer" data-t="faqA3">The doors open at 5:00 PM, one hour before the ceremony. To ensure you have time to settle in and find your seat, we kindly recommend arriving at least 30 minutes before the ceremony begins.</div></div>
+                        <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false"><span data-t="faqQ4">4. What is the dress code?</span> <span class="material-symbols-outlined faq-icon">expand_more</span></button><div class="faq-answer" data-t="faqA4">The dress code is formal / cocktail attire. We would love to see you dressed up to celebrate with us! As the evening may include some time outdoors, we suggest bringing a light layer just in case.</div></div>
+                        <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false"><span data-t="faqQ5">5. Are children welcome?</span> <span class="material-symbols-outlined faq-icon">expand_more</span></button><div class="faq-answer" data-t="faqA5">We love your little ones dearly! However, due to space restrictions, we are only able to welcome the children named on your invitation. We hope this gives you a chance to enjoy a relaxing evening out.</div></div>
+                        <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false"><span data-t="faqQ6">6. Can I take photos during the celebration?</span> <span class="material-symbols-outlined faq-icon">expand_more</span></button><div class="faq-answer" data-t="faqA6">Absolutely! We would be thrilled for you to capture all the special moments. Please share any photos you take on our gallery page. We only ask that you be mindful of our professional photography team so they can get the best shots.</div></div>
+                        <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false"><span data-t="faqQ7">7. What is on the menu?</span> <span class="material-symbols-outlined faq-icon">expand_more</span></button><div class="faq-answer" data-t="faqA7">Hors d'oeuvres will be served during the cocktail hour, followed by a sit-down, family-style dinner. Vegetarian, vegan, gluten-free and nut-free options will be available. Please let us know about any dietary needs in your RSVP.</div></div>
+                        <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false"><span data-t="faqQ8">8. Do you have a registry?</span> <span class="material-symbols-outlined faq-icon">expand_more</span></button><div class="faq-answer" data-t="faqA8">Your presence and warm wishes mean the absolute world to us, and that is truly the only gift we ask for. If you would still like to honor us with something, a contribution toward our honeymoon would be lovingly appreciated.</div></div>
+                        <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false"><span data-t="faqQ9">9. Who should I contact with questions?</span> <span class="material-symbols-outlined faq-icon">expand_more</span></button><div class="faq-answer" data-t="faqA9">If you have any other questions or need further details, please feel free to reach out to us anytime via email at <em>hello@claraydaniel.example</em>. We can't wait to celebrate with you!</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="wedding-scroll-indicator" class="scroll-indicator">
+                <div class="mouse-icon"><div class="mouse-wheel"></div></div>
+                <span class="scroll-text" data-t="scrollDown">SCROLL</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="wedding-scrollbar-container">
+        <div id="wedding-scrollbar-fill"></div>
+    </div>
+
+    <!-- ============ GALLERY ============ -->
+    <div id="gallery-screen">
+        <button id="gallery-close-btn" type="button" title="Close Gallery" aria-label="Close gallery"><span class="material-symbols-outlined">close</span></button>
+        <div class="gallery-title" data-t="galleryTitle">GALLERY</div>
+        <div class="gallery-subtitle" data-t="gallerySubtitle">Share your moments with us</div>
+        <div class="gallery-upload-area">
+            <input type="file" id="gallery-file-input" accept="image/jpeg,image/png,image/gif,image/webp" multiple hidden>
+            <input type="file" id="gallery-camera-input" accept="image/*" capture="environment" hidden>
+            <button id="gallery-upload-btn"><span class="material-symbols-outlined">add_photo_alternate</span><span data-t="galleryUpload">Upload Photos</span></button>
+            <button id="gallery-camera-btn" class="gallery-action-btn"><span class="material-symbols-outlined">photo_camera</span><span data-t="galleryCamera">Take Photo</span></button>
+            <span id="gallery-upload-status" class="upload-status"></span>
+        </div>
+        <div class="gallery-grid-wrap">
+            <div id="gallery-grid" class="gallery-grid"></div>
+            <div id="gallery-loading" class="gallery-empty" style="display:flex;">
+                <div class="gallery-spinner"></div>
+                <p data-t="galleryLoading">Loading photos...</p>
+            </div>
+            <div id="gallery-empty" class="gallery-empty" style="display:none;">
+                <span class="material-symbols-outlined">photo_library</span>
+                <p data-t="galleryEmpty">No photos yet.<br>Be the first to share!</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="gallery-lightbox">
+        <button class="lightbox-close" type="button" aria-label="Close gallery lightbox"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+        <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+        <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+        <div class="lightbox-content"><img id="lightbox-img" src="" alt="Wedding gallery photo"></div>
+        <div class="lightbox-bottom">
+            <span id="lightbox-counter" class="lightbox-counter"></span>
+            <button class="lightbox-download"><span class="material-symbols-outlined">download</span><span data-t="galleryDownload">Download</span></button>
+        </div>
+    </div>
+
+    <div id="journey-instruction" data-t="selectCity">SELECT A CITY TO START</div>
+
+    <!-- ============ BOTTOM NAV ============ -->
+    <div id="bottom-nav">
+        <div class="nav-labels-container">
+            <button type="button" id="nav-intro" class="nav-item active" data-t="navIntro">INTRO</button>
+            <button type="button" id="nav-journey" class="nav-item" data-t="navJourney">JOURNEY</button>
+            <button type="button" id="nav-wedding" class="nav-item" data-t="navWedding">WEDDING</button>
+        </div>
+        <div class="nav-progress-container">
+            <div class="nav-line-bg"></div>
+            <div id="nav-fill" class="nav-line-fill"></div>
+            <div id="dot-1" class="nav-dot dot-1 active"></div>
+            <div id="dot-2" class="nav-dot dot-2"></div>
+            <div id="dot-3" class="nav-dot dot-3"></div>
+        </div>
+    </div>
+
+    <!-- ============ CITY VIDEO MODAL ============ -->
+    <div id="modal">
+        <div id="modal-top-actions">
+            <button id="video-mute-btn" class="modal-action-btn" type="button" title="Toggle Video Sound" aria-label="Toggle video sound"><span class="material-symbols-outlined" aria-hidden="true">volume_up</span></button>
+            <button id="video-stop-btn" class="modal-action-btn circle-btn" type="button" title="Stop Video" aria-label="Stop video"><span class="material-symbols-outlined" aria-hidden="true">stop</span></button>
+            <button id="video-skip-btn" class="modal-action-btn skip-btn" type="button" title="Skip to Wedding" aria-label="Skip to wedding section"><span class="skip-text" data-t="videoSkip">SKIP</span></button>
+        </div>
+        <video id="modal-video" muted playsinline preload="none"></video>
+        <div id="modal-header">
+            <span id="modal-city" class="header-main">CITY NAME</span>
+            <div class="modal-separator"></div>
+            <span id="modal-location" class="header-sub">LOCATION NAME</span>
+        </div>
+    </div>
+
+    <svg id="svg-canvas"></svg>
+    <div id="label-layer" class="label-container"></div>
+
+    <script src="js/config.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
